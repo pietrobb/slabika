@@ -81,8 +81,8 @@
       "threshold": 1
     }
   ],
-  "patgen_seconds": 146.03908280003816,
-  "generated_pattern_count": 5517,
+  "patgen_seconds": 163.05309700011276,
+  "generated_pattern_count": 5522,
   "files": {
     "database": "C:\\Sources8\\slabika\\tests\\data\\translatemaster_hyphenation_working.sqlite",
     "database_sha256": "1b9d02b48234e1bda3183b3b7ad14884af4c4e2c4cc894bb95d459b13d236077",
@@ -90,21 +90,21 @@
     "training_word_source_sha256": "1b9d02b48234e1bda3183b3b7ad14884af4c4e2c4cc894bb95d459b13d236077",
     "original_patterns": "C:\\Sources8\\slabika\\tex\\hyph-sk.tex",
     "original_patterns_sha256": "7a2e3f81c80b7b7cc35ec9ea4699df9018ef352756cf3a32e9199d7cece7aba9",
-    "training_dictionary_sha256": "ebdb5b20593a11317dbf1afe35fef8e39d921a2399d54ec10ac7bd9962c6bc84",
+    "training_dictionary_sha256": "342e2e5416ee568b3b61ed3fc728fa8d609c5ed49b9a21910eec03a62ab730e8",
     "generated_patterns": "C:\\Sources8\\slabika\\patterns\\hyph-sk-slabika-permissive.tex",
-    "generated_patterns_sha256": "fd71646b29270a204c61252a5dd654ebc20fe09ad425c0fa69a141dc5ba2e854"
+    "generated_patterns_sha256": "9e44e28863713ed77cf0b63fa5e9516c487d4278c89fc4d4272cccdae2702458"
   },
   "evaluation": {
     "generated_from_current_engine": {
       "words": 40758,
       "exact_words": 40275,
       "exact_word_rate": 0.9881495657294274,
-      "good_points": 78063,
+      "good_points": 78078,
       "bad_points": 299,
-      "missed_points": 292,
-      "precision": 0.9961843750797581,
-      "recall": 0.9962733711952013,
-      "f_beta_1_over_7": 0.9961861548462477,
+      "missed_points": 291,
+      "precision": 0.9961851053242661,
+      "recall": 0.9962867970753742,
+      "f_beta_1_over_7": 0.9961871389558448,
       "first_30_non_exact": [
         {
           "word": "abeundi",
@@ -542,14 +542,14 @@
     },
     "jana_chlebikova_1992": {
       "words": 40758,
-      "exact_words": 36503,
-      "exact_word_rate": 0.8956033171401934,
+      "exact_words": 36490,
+      "exact_word_rate": 0.8952843613523725,
       "good_points": 74686,
       "bad_points": 2901,
-      "missed_points": 3669,
+      "missed_points": 3683,
       "precision": 0.96260971554513,
-      "recall": 0.9531746538191564,
-      "f_beta_1_over_7": 0.9624191841588323,
+      "recall": 0.953004376730595,
+      "f_beta_1_over_7": 0.962415711630429,
       "first_30_non_exact": [
         {
           "word": "abdrushin",
@@ -1067,8 +1067,8 @@
         }
       ]
     },
-    "test_engine_points_before_tex_mins": 103619,
-    "test_target_points_after_tex_mins": 78355,
+    "test_engine_points_before_tex_mins": 103633,
+    "test_target_points_after_tex_mins": 78369,
     "engine_points_removed_by_tex_mins": 25264,
     "original_pattern_count": 2467,
     "original_exception_count": 5
@@ -1077,21 +1077,21 @@
     "trained_on": "every corpus word plus generated numerals (no held-out split)",
     "train_words": 203879,
     "train_rows": 203879,
-    "patgen_seconds": 180.76486539992038,
-    "pattern_count": 5517,
-    "holdout_model_pattern_count": 5089,
-    "holdout_model_patterns_sha256": "3fc7f536ecf8f2bc569648b083f02ef6567e1c12e2bd8e390017e14deeaca2a0",
+    "patgen_seconds": 210.83969870000146,
+    "pattern_count": 5522,
+    "holdout_model_pattern_count": 5094,
+    "holdout_model_patterns_sha256": "05639fc9b42c72a83754f7ba8c7bc0cf51e4aa2c57d3f49296d87a81132a4951",
     "exception_count": 6,
     "corpus_fit_patterns_only": {
       "words": 203879,
       "exact_words": 203873,
       "exact_word_rate": 0.9999705707797272,
-      "good_points": 394700,
+      "good_points": 394792,
       "bad_points": 4,
       "missed_points": 2,
-      "precision": 0.9999898658235031,
-      "recall": 0.9999949328860761,
-      "f_beta_1_over_7": 0.9999899671642514,
+      "precision": 0.999989868185088,
+      "recall": 0.9999949340668804,
+      "f_beta_1_over_7": 0.9999899695022207,
       "first_30_non_exact": [
         {
           "word": "bloodgoodovou",
@@ -1211,7 +1211,7 @@
       "words": 203879,
       "exact_words": 203879,
       "exact_word_rate": 1.0,
-      "good_points": 394702,
+      "good_points": 394794,
       "bad_points": 0,
       "missed_points": 0,
       "precision": 1.0,

@@ -196,6 +196,24 @@ držal oba body ako rovnocenné (`te·o·ló·gia`, rozhodnutie z 2026-09-05 po 
 audite `ar·che·o·lóg`). Operátor to zmenil v pravidlách r3 po otázke
 `bi·o·lóg·mi` v slepom AI audite.
 
+Za zreteľnú časť zloženiny sa považuje aj cudzia druhá časť, ktorá sa opakuje v
+celom rade slovenských slov, hoci prvá časť sama nie je zreteľná: `-gram`
+(`pro|gram`, `di|a|gram`, `epi|gram`, `ana|gram`, `te|le|gram`, `ki|lo|gram`,
+`his|to|gram`, `fo|no|gram`), `-graf` (`pa|ra|graf`, `fo|to|graf`, `te|le|graf`)
+a `-gnóza` vrátane odvodenín (`pro|gnó|za`, `di|a|gnó|za`, `di|a|gnos|ti|ka`,
+`pro|gnos|tik`). Kritériom je opakovanie druhej časti v slovenčine, nie samotná
+etymológia: `prob|lém` sa ďalej delí podľa slabík, lebo `-blém` nič
+nepripomína. Pri prvých častiach, ktoré bežný čitateľ nevníma (`pro-`, `dia-`,
+`epi-`, `ana-`), zostáva podľa PSP (kap. V, bod 1, Poznámka 1, pozri §3.5)
+prípustné aj slabičné delenie medzi spoluhláskami ako variant: `prog|ram`,
+`di|ag|nó|za`. Pri zreteľnej prvej časti (`fo|to|graf`, `te|le|gram`) sa variant
+nepripúšťa.
+
+Pôvod pravidla: projektový výklad PSP, kap. V, bod 1a/1d, kde sa ako morfémy
+oddeľujú aj grécke a latinské časti (`syn-chronický`, `geo-metria`,
+`teo-lógia`). Rozhodol operátor 2026-11-29; dovtedy projekt delil `prog·ram`,
+`di·ag·nó·za` a `prog·nó·za`.
+
 ### 3.5 Nejasná alebo dvojako vnímateľná stavba
 
 Ak morfematickú hranicu nemožno spoľahlivo určiť alebo ju bežný používateľ

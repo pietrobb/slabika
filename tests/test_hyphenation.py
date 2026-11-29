@@ -3347,9 +3347,9 @@ def test_batch_153_keeps_pri_zrak_and_pro_initial_lexical_stems():
     expected = {
         "prízrakmi": "prí·zrak·mi",
         "problematické": "prob·le·ma·tic·ké",
-        "prognostickú": "prog·nos·tic·kú",
-        "prognóza": "prog·nó·za",
-        "program": "prog·ram",
+        "prognostickú": "pro·gnos·tic·kú",  # operator 2026-11-29, like pro·gram
+        "prognóza": "pro·gnó·za",
+        "program": "pro·gram",
         "progresii": "prog·re·sii",
         "prosme": "pros·me",
         "prospech": "pro·spech",
@@ -6869,7 +6869,7 @@ def test_blind3000_operator_accepts_ai_consensus_2026_10_02():
     """blind3000 forms where both AI models agreed against the engine and the
     operator accepted the AI division (2026-10-02)."""
     expected = {
-        "diagnóza": "di·ag·nó·za",
+        "diagnóza": "di·a·gnó·za",  # di·ag·nó·za until operator 2026-11-29 (-gnóza)
         "epidemiológa": "epi·de·mio·ló·ga",
         "exaudi": "ex·au·di",
         "fotosky": "fo·tos·ky",
@@ -8385,3 +8385,30 @@ def test_blind4000j_engine_divisions_the_operator_kept_2026_10_10():
         "deväťstodvadsaťdva": "de·väť·sto·dvad·sať·dva",
     }
     assert {word: hyphenate(word) for word in expected} == expected
+
+
+# Operator 2026-11-29: the recurring Greek members -gram, -graf, -gnóza keep
+# their seam (PSP V.1, rules §3.4) even after pro-, dia-; PSP Note 1 keeps the
+# syllabic point as a variant where the analysis had not seen the seam.
+def test_greek_second_members_divide_at_their_seam_2026_11_29():
+    expected = {
+        "program": "pro·gram", "programy": "pro·gra·my",
+        "programátor": "pro·gra·má·tor", "naprogramoval": "na·pro·gra·mo·val",
+        "podprogram": "pod·pro·gram", "diagram": "di·a·gram",
+        "epigram": "epi·gram", "anagram": "ana·gram", "monogram": "mo·no·gram",
+        "histogram": "his·to·gram", "fonogram": "fo·no·gram",
+        "telegram": "te·le·gram", "kilogramu": "ki·lo·gra·mu",
+        "paragraf": "pa·ra·graf", "fotograf": "fo·to·graf",
+        "prognóza": "pro·gnó·za", "diagnóza": "di·a·gnó·za",
+        "diagnostiku": "di·a·gnos·ti·ku", "prognostik": "pro·gnos·tik",
+        "morbognostické": "mor·bo·gnos·tic·ké",
+        # No first part in front of the member.
+        "gramatika": "gra·ma·ti·ka", "negramotná": "ne·gra·mot·ná",
+        "tigrami": "tig·ra·mi", "cognoscitur": "cog·nos·ci·tur",
+    }
+    assert {word: hyphenate(word) for word in expected} == expected
+    # The syllabic point stays admitted where the seam is new ...
+    assert 4 in break_points("program", all_points=True)
+    assert 4 in break_points("diagnóza", all_points=True)
+    # ... but not where the first part was already clear.
+    assert 3 not in break_points("fotograf", all_points=True)

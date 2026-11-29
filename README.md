@@ -57,7 +57,7 @@ One measurement shows the size of those limits:
 
 | evidence | current project | Chlebíková 1992 | what it establishes |
 | --- | ---: | ---: | --- |
-| exact held-out words against the preferred engine target, TeX minima 2/3 | **98.7438%** | **90.4117%** | reproducibility of the engine, not PSP correctness |
+| exact held-out words against the preferred engine target, TeX minima 2/3 | **98.7463%** | **90.3798%** | reproducibility of the engine, not PSP correctness |
 
 A common source of difference is **recognized morphological structure**: a prefix plus base, the members of a compound, or a base plus a derivational or grammatical suffix. A letter-pattern table sees recurring character fragments but does not retain that analysis. The following are 21 verified morphological examples, not cases declared wrong merely because the outputs differ. `·` marks an available line break. The 1992 column applies the TeX left/right minima 2/3; the current-engine column is the literal result of `hyphenate(word)`, whose API does not apply those TeX edge minima.
 
@@ -296,7 +296,7 @@ The first command seeds all forms and processes pending/error rows in resumable 
 
 ## Data and review statistics
 
-As of **2026-10-09**, the tracked Slovak data has this current state:
+As of **2026-11-29**, the tracked Slovak data has this current state:
 
 | metric | count |
 | --- | ---: |
@@ -407,24 +407,24 @@ python tools/liang_experiment.py --mode permissive --train-on-all --output-dir s
 
 These commands **replace the tracked pattern files**. Omit `--patterns-output` to leave the release artefacts untouched and write everything into the output directory instead. The generator reads the working SQLite inventory, accepts `resolved`/`inferred` casing, casefolds and deduplicates, filters unsupported spellings, and splits with salt `slabika-liang-v1`. With `--train-on-all` the split model is trained only to measure generalization (under `<output-dir>/holdout`); the written file comes from a second run over every word, so the release files contain no deliberately unseen part of the inventory. Outputs include `train.dic`, `patterns.0`, `patterns.raw`, `slovak.tra`, `patgen.log` and `report.json` with corpus counts, input/output hashes, evaluation metrics and sample mismatches.
 
-Both files were **regenerated on 2026-10-10 from the engine that includes the operator-accepted AI review families** (runs up to `blind4000j-20261009`). The inventory contains 206,184 rows, SHA-256 `1b9d02b48234e1bda3183b3b7ad14884af4c4e2c4cc894bb95d459b13d236077`. Of 204,532 eligible source rows, filtering yields 203,879 supported unique words. The generalization model trains on **163,121 words and holds out 40,758**; the published files train on all **203,879**. The generator excludes retired `invalid` forms and includes 1,035 generated numeral forms in training; 186 corpus numerals are deliberately moved out of the test split to prevent overlap. `patgen` runs six levels: the four of the cshyphen profile (Metelka and Sojka, Hyph-bench 2025, Table 4) and two more with patterns of length 2–8 and good/bad/threshold weights 1/2/1. With only the four levels, the last, inhibiting level suppressed about 460 correct points that no later level could restore.
+Both files were **regenerated on 2026-11-29 from the engine that includes the operator-accepted AI review families** (runs up to `blind4000j-20261009`) and the operator's `-gram`/`-graf`/`-gnóza` decision (`pro·gram`, `di·a·gnó·za`). The inventory contains 206,184 rows, SHA-256 `1b9d02b48234e1bda3183b3b7ad14884af4c4e2c4cc894bb95d459b13d236077`. Of 204,532 eligible source rows, filtering yields 203,879 supported unique words. The generalization model trains on **163,121 words and holds out 40,758**; the published files train on all **203,879**. The generator excludes retired `invalid` forms and includes 1,035 generated numeral forms in training; 186 corpus numerals are deliberately moved out of the test split to prevent overlap. `patgen` runs six levels: the four of the cshyphen profile (Metelka and Sojka, Hyph-bench 2025, Table 4) and two more with patterns of length 2–8 and good/bad/threshold weights 1/2/1. With only the four levels, the last, inhibiting level suppressed about 460 correct points that no later level could restore.
 
-| generalization: split model on held-out words (2026-10-10) | exact whole words | point precision | point recall |
+| generalization: split model on held-out words (2026-11-29) | exact whole words | point precision | point recall |
 | --- | ---: | ---: | ---: |
-| slabika preferred, 5,410 patterns | 98.7438% (40,246/40,758) | 99.5892% | 99.5944% |
-| Chlebíková 1992 against preferred target | 90.4117% | 95.8485% | 96.0640% |
-| slabika permissive, 5,089 patterns | 98.8150% (40,275/40,758) | 99.6184% | 99.6273% |
-| Chlebíková 1992 against permissive target | 89.5603% | 96.2610% | 95.3175% |
+| slabika preferred, 5,412 patterns | 98.7463% (40,247/40,758) | 99.5905% | 99.5957% |
+| Chlebíková 1992 against preferred target | 90.3798% | 95.8305% | 96.0459% |
+| slabika permissive, 5,094 patterns | 98.8150% (40,275/40,758) | 99.6185% | 99.6287% |
+| Chlebíková 1992 against permissive target | 89.5284% | 96.2610% | 95.3004% |
 
 | published files: trained on every word, measured on every word | exact whole words, patterns alone | wrong points | missed points | with the `\hyphenation` list |
 | --- | ---: | ---: | ---: | ---: |
-| `hyph-sk-slabika.tex`, 5,933 patterns | 99.9990% (203,877/203,879) | 2 | 0 | 100% (2 exceptions) |
-| `hyph-sk-slabika-permissive.tex`, 5,517 patterns | 99.9971% (203,873/203,879) | 4 | 2 | 100% (6 exceptions) |
+| `hyph-sk-slabika.tex`, 5,938 patterns | 99.9990% (203,877/203,879) | 2 | 0 | 100% (2 exceptions) |
+| `hyph-sk-slabika-permissive.tex`, 5,522 patterns | 99.9971% (203,873/203,879) | 4 | 2 | 100% (6 exceptions) |
 
 The first table estimates behaviour on words outside the inventory; the second only shows how closely the released files reproduce the words they were trained on. Both sides used TeX 2/3 minima. This measures **fidelity to the engine at generation time**, not independent PSP correctness or current adapter accuracy. Published SHA-256 values are:
 
-- `patterns/hyph-sk-slabika.tex`: `8e4069c3a2b9fcbb985abfaa74920ff1dc38126367b6eeddf31e82c4b12f69cc`;
-- `patterns/hyph-sk-slabika-permissive.tex`: `fd71646b29270a204c61252a5dd654ebc20fe09ad425c0fa69a141dc5ba2e854`.
+- `patterns/hyph-sk-slabika.tex`: `727e87bfffc72afb554a04aa874a60f9759737ce56ccff17d6f8252c7d5ca56d`;
+- `patterns/hyph-sk-slabika-permissive.tex`: `9e44e28863713ed77cf0b63fa5e9516c487d4278c89fc4d4272cccdae2702458`.
 
 Generation used Python 3.11.9, MiKTeX-PATGEN 1.0 (MiKTeX 26.5), and installed `slabika-pronunciation==0.1.0` with English (US) MFA G2P v3.0.0 (model archive SHA-256 `9923b38d59a8b3e3e322f225c52523c2a6248e5ffc9fd89be151ade2dc97cb02`). Pattern output explicitly uses LF, matching Git on Windows too. Pin the input revision and runtime/model for hash comparisons; missing G2P can change the labels. The preferred/permissive reports in `patterns/` record the release run's full evaluation. The library uses DE/FR upstream inputs, **not** its own generated Slovak patterns.
 

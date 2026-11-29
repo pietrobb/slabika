@@ -1140,6 +1140,32 @@ _BOUND_SECOND_MEMBER_HEADS = {
 }
 _LINKING_VOWELS = frozenset({'o', 'e'})
 
+# Greek second members that recur through a whole series of loans: pro|gram,
+# dia|gram, tele|gram, kilo|gram; para|graf, foto|graf; pro|gnóza, dia|gnóza,
+# dia|gnostika. Section 3.4 divides at their seam because the member is
+# recognisable from the series even where the first part (pro-, dia-) is not;
+# Note 1 of PSP keeps the syllabic point (prog|ram) as a variant beside it
+# (operator 2026-11-29).
+FOREIGN_SECOND_MEMBERS = ('gram', 'graf', 'gnóz', 'gnos')
+
+
+def foreign_second_member_seams(word: str) -> frozenset[int]:
+    """Offsets in *word* at which one of :data:`FOREIGN_SECOND_MEMBERS` begins
+    after a vowel-final first part of at least three letters.
+
+    The length keeps out the word-initial members of gramatika and agnostik,
+    whose first letters are no first part (ne·gra·mot·ný, cog·nos·ci·tur).
+    """
+    wl = word.casefold()
+    seams = set()
+    for member in FOREIGN_SECOND_MEMBERS:
+        start = wl.find(member, 3)
+        while start >= 0:
+            if wl[start - 1] in _VOWEL_LETTERS:
+                seams.add(start)
+            start = wl.find(member, start + 1)
+    return frozenset(seams)
+
 # These cited bound forms remain intact when a compositional boundary is made.
 _BOUND_COMPOSITA = frozenset({'geo', 'teo', 'video'})
 

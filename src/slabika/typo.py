@@ -42,6 +42,7 @@ from .syllabify import (
     _lexical_syllables,
     _lexical_znovu_compound,
     breaks_after_stop,
+    foreign_second_member_seams,
     get_morpheme_parts,
     phoneme_layout,
 )
@@ -84,6 +85,8 @@ _SLOVAK_HOMOGRAPHS = frozenset({
     'lone', 'mise', 'more', 'nore', 'nose', 'pace', 'pere', 'plate', 'pole',
     'role', 'rope', 'rose', 'rude', 'state', 'tete', 'tone', 'type', 'vile',
     'vine',
+    # di·a·gram, epi·gram, mo·no·gram like pro·gram (operator 2026-11-29).
+    'diagram', 'epigram', 'monogram',
 })
 _GERMAN_ER_NAME_ENDINGS = ('ovi', 'om', 'a', 'e', 'i', 'u')
 
@@ -623,6 +626,33 @@ _HIATUS_FIRST_PARTS = frozenset({
 })
 
 
+def _split_at_foreign_members(word: str, parts: list[str]) -> tuple[list[str], set[int]]:
+    """Cut *parts* at every seam of a recurring Greek second member that the
+    morpheme analysis has not found itself (pro|gram, dia|gnóza).
+
+    Returns the new parts and the offsets of the seams that were added: only
+    those keep the syllabic point as a variant (prog|ram). Where the analysis
+    already knew the first part (foto|graf, tele|gram) the seam is clear and
+    nothing changes.
+    """
+    seams = foreign_second_member_seams(word)
+    if not seams:
+        return parts, set()
+    out: list[str] = []
+    added: set[int] = set()
+    pos = 0
+    for part in parts:
+        start = 0
+        for seam in sorted(seams):
+            if pos < seam < pos + len(part):
+                out.append(part[start:seam - pos])
+                start = seam - pos
+                added.add(seam)
+        out.append(part[start:])
+        pos += len(part)
+    return out, added
+
+
 def _is_zaujat_family(left: str, right: str) -> bool:
     """Operator verdict 2026-10-01: za|u|jímať, za|u|jať, zá|u|jem — the u- of
     this family is a syllable of its own, unlike po|uží|va|nie."""
@@ -751,6 +781,9 @@ def _collect_points(word: str, language: str | None = None) -> tuple[set[int], s
         return set(), set(), set()
 
     parts = lexical_parts or get_morpheme_parts(word)
+    foreign_member_seams: set[int] = set()
+    if lexical_parts is None:
+        parts, foreign_member_seams = _split_at_foreign_members(word, parts)
     points: set[int] = set()
     variants: set[int] = set()
     contextual: set[int] = set()
@@ -830,7 +863,15 @@ def _collect_points(word: str, language: str | None = None) -> tuple[set[int], s
             points.discard(seam + 1)
             contextual.add(seam + 1)
 
-        if left.casefold().endswith('ec') and right.casefold().startswith('tv'):
+        if seam in foreign_member_seams:
+            # PSP Note 1: where the seam is not evident, the syllabic point
+            # is admitted beside it (pro|gram and prog|ram).
+            variants.update(
+                point for point in raw_points
+                if point != seam
+                and all(is_consonant(char) for char in word[min(point, seam):max(point, seam)])
+            )
+        elif left.casefold().endswith('ec') and right.casefold().startswith('tv'):
             variants.add(seam - 1)
         elif left.casefold().endswith('jednot') and right.casefold().startswith('liv'):
             variants.add(seam - 1)  # jednot|livý preferred, jedno|tlivý kept

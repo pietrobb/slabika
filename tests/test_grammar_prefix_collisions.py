@@ -33,10 +33,12 @@ def candidate(monkeypatch):
 @pytest.mark.parametrize(
     "word,expected",
     [
-        ("program", "prog·ram"),
-        ("programu", "prog·ra·mu"),
-        ("podprogram", "pod·prog·ram"),
-        ("hyperprogram", "hy·per·prog·ram"),
+        # The pro|gram seam comes from the recurring -gram member (operator
+        # 2026-11-29), not from a generated pro- first member.
+        ("program", "pro·gram"),
+        ("programu", "pro·gra·mu"),
+        ("podprogram", "pod·pro·gram"),
+        ("hyperprogram", "hy·per·pro·gram"),
         ("rozoraný", "roz·ora·ný"),
         ("rozoranej", "roz·ora·nej"),
     ],
